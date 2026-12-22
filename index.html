@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clinton Tech — Level 1 HTML & CSS</title>
+<title>Clinton Tech — HTML, CSS & JS Levels 1–2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -41,10 +41,8 @@ body{
 img,svg,iframe,pre,code,textarea,canvas{
   max-width:100%;
 }
+section{scroll-margin-top:96px}
 
-/* =========================================
-   SPLASH SCREEN
-   ========================================= */
 #splash{
   position:fixed;
   inset:0;
@@ -211,9 +209,6 @@ img,svg,iframe,pre,code,textarea,canvas{
   box-shadow:5px 5px 0 #050705;
 }
 
-/* =========================================
-   SITE SHELL & NAVIGATION
-   ========================================= */
 .site{
   width:100%;
   max-width:100%;
@@ -276,11 +271,11 @@ img,svg,iframe,pre,code,textarea,canvas{
   text-decoration:none;
   color:var(--ink);
   font-family:'JetBrains Mono',monospace;
-  font-size:12px;
+  font-size:11.5px;
   font-weight:700;
   text-transform:uppercase;
-  letter-spacing:.07em;
-  padding:6px 10px;
+  letter-spacing:.06em;
+  padding:6px 9px;
   border-radius:999px;
   border:2px solid transparent;
   transition:all .15s ease;
@@ -303,9 +298,9 @@ img,svg,iframe,pre,code,textarea,canvas{
   background:var(--paper);
   color:var(--ink);
   font-family:'JetBrains Mono',monospace;
-  font-size:12px;
+  font-size:11.5px;
   font-weight:700;
-  letter-spacing:.07em;
+  letter-spacing:.06em;
   text-transform:uppercase;
   padding:8px 12px;
   border-radius:11px;
@@ -341,9 +336,6 @@ img,svg,iframe,pre,code,textarea,canvas{
   box-shadow:5px 5px 0 var(--green);
 }
 
-/* =========================================
-   HERO / LEVEL 1 BANNER
-   ========================================= */
 .wrap{
   width:100%;
   max-width:1180px;
@@ -357,7 +349,7 @@ img,svg,iframe,pre,code,textarea,canvas{
   gap:1.8rem;
   align-items:center;
 }
-.hero > *,.builder > *,.box-lab > *,.ide > *,.trick,.panel{
+.hero > *,.builder > *,.box-lab > *,.ide > *,.trick,.panel,.two-col > *,.js-grid > *{
   min-width:0;
   max-width:100%;
 }
@@ -448,10 +440,10 @@ img,svg,iframe,pre,code,textarea,canvas{
 .c-sel{color:#8b22cc;font-weight:700}
 .c-prop{color:#0b63ce}
 .c-num{color:#c2410c}
+.c-key{color:#8b22cc;font-weight:700}
+.c-str{color:#0a8f2c}
+.c-fn{color:#0b63ce;font-weight:700}
 
-/* =========================================
-   SECTIONS & GRIDS
-   ========================================= */
 section{
   padding:2.5rem 0;
   border-top:var(--border);
@@ -491,7 +483,6 @@ section{
   line-height:1.45;
 }
 
-/* 1. HTML TAG BUILDER */
 .builder{
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -555,7 +546,84 @@ section{
 .builder-preview h3{margin:.1rem 0 .5rem;font-family:'Archivo Black',sans-serif}
 .builder-preview p{margin:.3rem 0;line-height:1.45}
 
-/* 2. BOX MODEL LAB */
+.table-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  border:2px solid var(--ink);
+  border-radius:12px;
+  background:#fff;
+  -webkit-overflow-scrolling:touch;
+}
+.demo-table{
+  width:100%;
+  min-width:420px;
+  border-collapse:collapse;
+  font-size:.9rem;
+}
+.demo-table caption{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  font-weight:700;
+  text-align:left;
+  padding:10px 12px;
+  background:var(--paper);
+  border-bottom:2px solid var(--ink);
+}
+.demo-table th,.demo-table td{
+  padding:10px 12px;
+  border:1px solid var(--ink);
+  text-align:left;
+}
+.demo-table thead th{
+  background:var(--ink);
+  color:var(--green);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+}
+.demo-table.striped tbody tr:nth-child(even){
+  background:var(--paper);
+}
+.demo-table.compact th,.demo-table.compact td{
+  padding:5px 8px;
+}
+.demo-table.separate{
+  border-collapse:separate;
+  border-spacing:6px;
+}
+.table-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.55rem;
+  margin-bottom:1rem;
+}
+.toggle-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  border:2px solid var(--ink);
+  background:var(--paper);
+  border-radius:999px;
+  padding:6px 11px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);
+  user-select:none;
+}
+.toggle-chip input{
+  accent-color:var(--ink);
+  margin:0;
+}
+.table-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:1.25rem;
+}
+
 .box-lab{
   display:grid;
   grid-template-columns:minmax(0,320px) minmax(0,1fr);
@@ -647,7 +715,202 @@ section{
   word-break:break-word;
 }
 
-/* 3. TRICKS GRID */
+.studio-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  gap:1.25rem;
+  align-items:start;
+}
+.studio-stage{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  min-height:240px;
+  border:2px dashed var(--ink);
+  border-radius:12px;
+  padding:12px;
+  background:var(--paper);
+  max-width:100%;
+  overflow:hidden;
+  transition:all .2s ease;
+}
+.studio-item{
+  background:var(--green);
+  border:2px solid var(--ink);
+  border-radius:8px;
+  padding:12px 16px;
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+  font-size:12px;
+  box-shadow:2px 2px 0 var(--ink);
+  display:grid;
+  place-items:center;
+  min-width:52px;
+}
+.studio-controls{
+  display:grid;
+  gap:.85rem;
+}
+.control-group{
+  display:grid;
+  gap:.4rem;
+}
+.control-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+}
+.transition-card{
+  position:relative;
+  border:2px solid var(--ink);
+  border-radius:14px;
+  background:#fff;
+  padding:1rem;
+  box-shadow:var(--shadow-sm);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background .25s ease;
+  cursor:pointer;
+  overflow:hidden;
+  margin-top:1rem;
+}
+.transition-card:hover{
+  transform:translateY(-6px) rotate(-1deg);
+  box-shadow:8px 8px 0 var(--ink);
+  background:var(--green);
+}
+.transition-badge{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:var(--ink);
+  color:var(--green);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;
+  font-weight:700;
+  padding:4px 8px;
+  border-radius:999px;
+}
+
+.js-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1.25rem;
+}
+.js-box{
+  border:var(--border);
+  border-radius:var(--radius);
+  background:#fff;
+  padding:1.1rem;
+  box-shadow:var(--shadow-sm);
+  display:grid;
+  gap:.8rem;
+  overflow:hidden;
+}
+.js-box h3{
+  margin:0;
+  font-family:'Archivo Black',sans-serif;
+  font-size:1.05rem;
+}
+.counter-display{
+  font-family:'Archivo Black',sans-serif;
+  font-size:2.1rem;
+  text-align:center;
+  background:var(--paper);
+  border:2px solid var(--ink);
+  border-radius:10px;
+  padding:.55rem;
+}
+.btn-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+}
+.input-line{
+  display:flex;
+  gap:.5rem;
+  flex-wrap:wrap;
+}
+.input-line input{
+  flex:1 1 150px;
+  min-width:0;
+  border:2px solid var(--ink);
+  border-radius:10px;
+  padding:.6rem .75rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  background:var(--paper);
+  outline:none;
+}
+.input-line input:focus{
+  background:#fff;
+  box-shadow:2px 2px 0 var(--ink);
+}
+.js-out{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  background:#0d110d;
+  color:#9fffa2;
+  border:2px solid var(--ink);
+  border-radius:10px;
+  padding:.7rem .8rem;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  min-height:44px;
+}
+.task-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:.5rem;
+  max-height:230px;
+  overflow-y:auto;
+}
+.task-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.55rem;
+  border:2px solid var(--ink);
+  border-radius:8px;
+  padding:.55rem .7rem;
+  background:var(--paper);
+  font-size:.9rem;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+.task-item.done{
+  background:var(--green);
+  text-decoration:line-through;
+}
+.task-del{
+  border:2px solid var(--ink);
+  background:#fff;
+  border-radius:6px;
+  font-weight:700;
+  cursor:pointer;
+  padding:2px 7px;
+  box-shadow:1px 1px 0 var(--ink);
+  flex-shrink:0;
+}
+.demo-box{
+  border:2px solid var(--ink);
+  border-radius:10px;
+  padding:.8rem;
+  background:var(--paper);
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  transition:all .25s ease;
+}
+
 .tricks-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -727,7 +990,6 @@ section{
 }
 .copy-btn:hover{background:var(--green)}
 
-/* 4. LIVE MINI IDE */
 .ide{
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -783,7 +1045,6 @@ section{
   margin-bottom:.95rem;
 }
 
-/* 5. QUIZ */
 .quiz{display:grid;gap:.95rem}
 .q-card{
   background:#fff;
@@ -844,9 +1105,10 @@ footer{
 }
 
 @media (max-width:900px){
-  .hero,.builder,.box-lab,.ide{grid-template-columns:minmax(0,1fr)}
+  .hero,.builder,.box-lab,.ide,.studio-layout,.table-layout{grid-template-columns:minmax(0,1fr)}
   .tricks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .q-options{grid-template-columns:minmax(0,1fr)}
+  .js-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
   .topbar{
@@ -879,8 +1141,10 @@ footer{
   .box-zoomer{transform:scale(.82)}
   .hero-card{box-shadow:4px 4px 0 var(--ink)}
   .panel{box-shadow:4px 4px 0 var(--ink)}
-  .trick{box-shadow:2px 2px 0 var(--ink)}
+  .trick,.js-box{box-shadow:2px 2px 0 var(--ink)}
   .splash-skip{top:14px;right:14px;padding:7px 12px;font-size:11px}
+  .studio-stage{min-height:180px;padding:.7rem;gap:8px}
+  .studio-item{padding:9px 12px;font-size:11px}
 }
 @media (max-width:400px){
   .brand-mark{width:28px;height:28px;font-size:12px}
@@ -933,15 +1197,19 @@ footer{
       <span>CLINTON TECH</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#html">01 HTML</a>
-      <a href="#box">02 Box Model</a>
-      <a href="#tricks">03 Tricks</a>
-      <a href="#ide">04 Playground</a>
-      <a href="#quiz">05 Quiz</a>
+      <a href="#html">HTML</a>
+      <a href="#tables">Tables</a>
+      <a href="#box">CSS 1</a>
+      <a href="#css2">CSS 2</a>
+      <a href="#js1">JS 1</a>
+      <a href="#js2">JS 2</a>
+      <a href="#tricks">Tricks</a>
+      <a href="#ide">Playground</a>
+      <a href="#quiz">Quiz</a>
     </nav>
     <div class="nav-actions">
       <button class="btn" id="replaySplash" type="button">↻ Intro</button>
-      <a class="btn btn-primary" href="#html">Start Level 1</a>
+      <a class="btn btn-primary" href="#html">Start</a>
     </div>
   </header>
 
@@ -949,12 +1217,12 @@ footer{
     <div class="wrap">
       <section class="hero" style="border-top:none">
         <div>
-          <div class="kicker">LEVEL 1 // ZERO TO BUILDING</div>
-          <h1>Simple <span>HTML</span> &amp; <span>CSS</span> Tricks</h1>
-          <p>Learn the exact building blocks of every web page. No bloated frameworks, no guesswork — just clean structure, the box model, and practical CSS tricks you can use today.</p>
+          <div class="kicker">LEVELS 1–2 // HTML + CSS + JS</div>
+          <h1>Simple <span>HTML</span>, <span>CSS</span> &amp; <span>JS</span></h1>
+          <p>Build real pages from zero. Learn tags, tables, the box model, Flexbox, Grid, DOM clicks, arrays, functions, and the CSS tricks that remove layout pain.</p>
           <div class="hero-cta">
-            <a class="btn btn-dark" href="#html">01 — Learn Tags</a>
-            <a class="btn btn-primary" href="#tricks">Jump to Tricks →</a>
+            <a class="btn btn-dark" href="#html">01 — Start HTML</a>
+            <a class="btn btn-primary" href="#tables">Tables Lesson →</a>
           </div>
         </div>
 
@@ -963,25 +1231,24 @@ footer{
             <span>index.html</span>
             <div class="dots"><i></i><i></i><i></i></div>
           </div>
-          <pre class="hero-code"><code><span class="c-tag">&lt;h1&gt;</span>Clinton Tech<span class="c-tag">&lt;/h1&gt;</span>
-<span class="c-tag">&lt;p&gt;</span>Build clean pages.<span class="c-tag">&lt;/p&gt;</span>
+          <pre class="hero-code"><code><span class="c-tag">&lt;table&gt;</span>
+  <span class="c-tag">&lt;tr&gt;&lt;th&gt;</span>Module<span class="c-tag">&lt;/th&gt;&lt;th&gt;</span>Level<span class="c-tag">&lt;/th&gt;&lt;/tr&gt;</span>
+  <span class="c-tag">&lt;tr&gt;&lt;td&gt;</span>HTML<span class="c-tag">&lt;/td&gt;&lt;td&gt;</span>1<span class="c-tag">&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="c-tag">&lt;/table&gt;</span>
 
-<span class="c-tag">&lt;style&gt;</span>
-  <span class="c-sel">h1</span> {
-    <span class="c-prop">color</span>: <span class="c-val">#080a08</span>;
-    <span class="c-prop">font-size</span>: <span class="c-num">2.5rem</span>;
-  }
-  <span class="c-sel">body</span> {
-    <span class="c-prop">background</span>: <span class="c-val">#00ff08</span>;
-  }
-<span class="c-tag">&lt;/style&gt;</span></code></pre>
+<span class="c-tag">&lt;script&gt;</span>
+  <span class="c-key">let</span> count = <span class="c-num">0</span>;
+  btn.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'</span>, () => {
+    count++;
+  });
+<span class="c-tag">&lt;/script&gt;</span></code></pre>
         </div>
       </section>
 
       <section id="html">
         <div class="sec-head">
           <div>
-            <div class="sec-num">Module 01 / Structure</div>
+            <div class="sec-num">Module 01 / HTML Level 1</div>
             <h2>HTML Is Just Labels</h2>
           </div>
           <p class="sec-sub">Click a tag on the left to inject it into the live document and see how semantic tags behave.</p>
@@ -1006,10 +1273,37 @@ footer{
         </div>
       </section>
 
+      <section id="tables">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">Module 02 / HTML Tables</div>
+            <h2>Tables: Rows, Cells &amp; Structure</h2>
+          </div>
+          <p class="sec-sub">Toggle table options to see how thead, tbody, caption, border-collapse, and stripes change the output.</p>
+        </div>
+
+        <div class="table-layout">
+          <div class="panel">
+            <div class="table-controls">
+              <label class="toggle-chip"><input type="checkbox" id="tbCaption" checked> caption</label>
+              <label class="toggle-chip"><input type="checkbox" id="tbStriped" checked> striped rows</label>
+              <label class="toggle-chip"><input type="checkbox" id="tbCompact"> compact padding</label>
+              <label class="toggle-chip"><input type="checkbox" id="tbSeparate"> separate borders</label>
+            </div>
+            <div class="table-wrap" id="tableWrap"></div>
+          </div>
+
+          <div class="panel">
+            <div class="ide-label"><span>HTML + CSS</span><span>Live Code</span></div>
+            <div class="css-out" id="tableCode"></div>
+          </div>
+        </div>
+      </section>
+
       <section id="box">
         <div class="sec-head">
           <div>
-            <div class="sec-num">Module 02 / CSS Layout</div>
+            <div class="sec-num">Module 03 / CSS Level 1</div>
             <h2>The Box Model Lab</h2>
           </div>
           <p class="sec-sub">Every element is a box. Drag the sliders to see how margin, border, padding, and radius change geometry.</p>
@@ -1056,10 +1350,153 @@ footer{
         </div>
       </section>
 
+      <section id="css2">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">Module 04 / CSS Level 2</div>
+            <h2>Flexbox, Grid &amp; Motion</h2>
+          </div>
+          <p class="sec-sub">Switch layout modes, adjust gap and columns, then hover the motion card to see transform + transition working together.</p>
+        </div>
+
+        <div class="studio-layout">
+          <div class="panel">
+            <div class="studio-stage" id="studioStage">
+              <div class="studio-item">01</div>
+              <div class="studio-item">02</div>
+              <div class="studio-item">03</div>
+              <div class="studio-item">04</div>
+              <div class="studio-item">05</div>
+            </div>
+            <div class="transition-card" title="Hover me">
+              <span class="transition-badge">HOVER</span>
+              <strong>Transition + Transform</strong>
+              <p style="margin:.4rem 0 0;font-size:.9rem;color:var(--ink-soft)">Smooth lift on hover using transform and box-shadow.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="studio-controls">
+              <div class="control-group">
+                <span class="control-label">Display</span>
+                <div class="chip-row" id="layoutChips">
+                  <button class="pill active" data-layout="flex" type="button">flex</button>
+                  <button class="pill" data-layout="grid" type="button">grid</button>
+                </div>
+              </div>
+
+              <div class="control-group" id="justifyGroup">
+                <span class="control-label">justify-content</span>
+                <div class="chip-row" id="justifyChips">
+                  <button class="pill active" data-justify="flex-start" type="button">flex-start</button>
+                  <button class="pill" data-justify="center" type="button">center</button>
+                  <button class="pill" data-justify="space-between" type="button">space-between</button>
+                  <button class="pill" data-justify="space-around" type="button">space-around</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">align-items</span>
+                <div class="chip-row" id="alignChips">
+                  <button class="pill active" data-align="stretch" type="button">stretch</button>
+                  <button class="pill" data-align="center" type="button">center</button>
+                  <button class="pill" data-align="flex-end" type="button">flex-end</button>
+                </div>
+              </div>
+
+              <label class="control-row">
+                <span>gap</span>
+                <input type="range" id="rGap" min="0" max="28" value="12">
+                <span id="vGap">12px</span>
+              </label>
+
+              <label class="control-row">
+                <span>columns</span>
+                <input type="range" id="rCols" min="1" max="4" value="3">
+                <span id="vCols">3</span>
+              </label>
+            </div>
+
+            <div class="css-out" id="studioCode"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="js1">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">Module 05 / JavaScript Level 1</div>
+            <h2>Variables, DOM &amp; Events</h2>
+          </div>
+          <p class="sec-sub">Click the buttons. Each action updates the DOM and shows the exact JavaScript running underneath.</p>
+        </div>
+
+        <div class="js-grid">
+          <div class="js-box">
+            <h3>Counter</h3>
+            <div class="counter-display" id="countDisplay">0</div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btnPlus" type="button">+1</button>
+              <button class="btn" id="btnMinus" type="button">−1</button>
+              <button class="btn" id="btnReset" type="button">Reset</button>
+            </div>
+            <div class="js-out" id="js1Out"></div>
+          </div>
+
+          <div class="js-box">
+            <h3>Text + Style</h3>
+            <div class="input-line">
+              <input type="text" id="greetInput" value="Clinton" placeholder="Type a name">
+              <button class="btn btn-primary" id="greetBtn" type="button">Say Hi</button>
+            </div>
+            <div class="demo-box" id="greetOut">Hello, ready to build.</div>
+            <button class="btn" id="styleBtn" type="button">Toggle Green Box</button>
+            <div class="js-out" id="js1StyleOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="js2">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">Module 06 / JavaScript Level 2</div>
+            <h2>Arrays, Functions &amp; Lists</h2>
+          </div>
+          <p class="sec-sub">Manage a task array with push, filter, map, classList, and event delegation — all in plain JavaScript.</p>
+        </div>
+
+        <div class="js-grid">
+          <div class="js-box">
+            <h3>Task List</h3>
+            <div class="input-line">
+              <input type="text" id="taskInput" placeholder="New task...">
+              <button class="btn btn-primary" id="addTaskBtn" type="button">Add</button>
+            </div>
+            <ul class="task-list" id="taskList"></ul>
+            <div class="js-out" id="taskOut"></div>
+          </div>
+
+          <div class="js-box">
+            <h3>Array Methods</h3>
+            <div class="btn-row">
+              <button class="btn" id="arrPush" type="button">push 99</button>
+              <button class="btn" id="arrMap" type="button">map ×2</button>
+              <button class="btn" id="arrFilter" type="button">filter &gt; 10</button>
+              <button class="btn btn-primary" id="arrReset" type="button">reset</button>
+            </div>
+            <div class="js-out" id="arrOut"></div>
+
+            <h3>Object Render</h3>
+            <button class="btn btn-primary" id="objBtn" type="button">Render User</button>
+            <div class="js-out" id="objOut"></div>
+          </div>
+        </div>
+      </section>
+
       <section id="tricks">
         <div class="sec-head">
           <div>
-            <div class="sec-num">Module 03 / Level-1 Shortcuts</div>
+            <div class="sec-num">Module 07 / Level-1 Shortcuts</div>
             <h2>6 CSS Tricks That Do Heavy Lifting</h2>
           </div>
           <p class="sec-sub">Copy any snippet directly into your project. These eliminate 80% of beginner layout pain.</p>
@@ -1140,7 +1577,7 @@ color: transparent;</pre>
       <section id="ide">
         <div class="sec-head">
           <div>
-            <div class="sec-num">Module 04 / Sandbox</div>
+            <div class="sec-num">Module 08 / Sandbox</div>
             <h2>Live HTML + CSS Playground</h2>
           </div>
           <p class="sec-sub">Edit on the left, watch the preview update instantly on the right.</p>
@@ -1150,6 +1587,7 @@ color: transparent;</pre>
           <button class="pill active" data-preset="card" type="button">Profile Card</button>
           <button class="pill" data-preset="button" type="button">Neon Button</button>
           <button class="pill" data-preset="badge" type="button">Pricing Badge</button>
+          <button class="pill" data-preset="table" type="button">Mini Table</button>
         </div>
 
         <div class="ide">
@@ -1169,17 +1607,17 @@ color: transparent;</pre>
       <section id="quiz">
         <div class="sec-head">
           <div>
-            <div class="sec-num">Module 05 / Checkpoint</div>
-            <h2>Level 1 Quick Check</h2>
+            <div class="sec-num">Module 09 / Checkpoint</div>
+            <h2>Level 1–2 Quick Check</h2>
           </div>
-          <p class="sec-sub">Three questions. Click an option to test your fundamentals.</p>
+          <p class="sec-sub">Six questions covering HTML, tables, CSS, and JavaScript fundamentals.</p>
         </div>
 
         <div class="quiz" id="quizRoot"></div>
       </section>
 
       <footer>
-        <div>CLINTON TECH // LEVEL 1 HTML &amp; CSS</div>
+        <div>CLINTON TECH // HTML + CSS + JS LEVELS 1–2</div>
         <div>INTENTIONAL UI — <span style="color:var(--ink);font-weight:700">R</span> replays the 3D splash</div>
       </footer>
     </div>
@@ -1415,6 +1853,65 @@ color: transparent;</pre>
     setBuilderTag(btn.dataset.tag);
   });
 
+  const tableWrap = document.getElementById('tableWrap');
+  const tableCode = document.getElementById('tableCode');
+  const tbCaption = document.getElementById('tbCaption');
+  const tbStriped = document.getElementById('tbStriped');
+  const tbCompact = document.getElementById('tbCompact');
+  const tbSeparate = document.getElementById('tbSeparate');
+
+  function renderTable() {
+    const caption = tbCaption.checked;
+    const striped = tbStriped.checked;
+    const compact = tbCompact.checked;
+    const separate = tbSeparate.checked;
+
+    const classes = ['demo-table'];
+    if (striped) classes.push('striped');
+    if (compact) classes.push('compact');
+    if (separate) classes.push('separate');
+
+    tableWrap.innerHTML = `
+      <table class="${classes.join(' ')}">
+        ${caption ? '<caption>Level 1 &amp; 2 Curriculum</caption>' : ''}
+        <thead>
+          <tr><th>Module</th><th>Topic</th><th>Level</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td>HTML Tags</td><td>1</td></tr>
+          <tr><td>02</td><td>Tables</td><td>1</td></tr>
+          <tr><td>03</td><td>Box Model</td><td>1</td></tr>
+          <tr><td>04</td><td>Flex &amp; Grid</td><td>2</td></tr>
+        </tbody>
+      </table>
+    `;
+
+    const cssLines = [
+      'table {',
+      `  border-collapse: ${separate ? 'separate' : 'collapse'};`,
+      separate ? '  border-spacing: 6px;' : '  border-spacing: 0;',
+      '}',
+      striped ? 'tbody tr:nth-child(even) { background: #f2f2ed; }' : '',
+      compact ? 'th, td { padding: 5px 8px; }' : 'th, td { padding: 10px 12px; }'
+    ].filter(Boolean).join('\n');
+
+    tableCode.innerHTML = `<span class="c-tag">&lt;table&gt;</span>
+  <span class="c-tag">&lt;caption&gt;</span>Level 1 &amp; 2 Curriculum<span class="c-tag">&lt;/caption&gt;</span>
+  <span class="c-tag">&lt;thead&gt;</span>
+    <span class="c-tag">&lt;tr&gt;&lt;th&gt;</span>Module<span class="c-tag">&lt;/th&gt;&lt;th&gt;</span>Topic<span class="c-tag">&lt;/th&gt;&lt;th&gt;</span>Level<span class="c-tag">&lt;/th&gt;&lt;/tr&gt;</span>
+  <span class="c-tag">&lt;/thead&gt;</span>
+  <span class="c-tag">&lt;tbody&gt;</span>
+    <span class="c-tag">&lt;tr&gt;&lt;td&gt;</span>01<span class="c-tag">&lt;/td&gt;&lt;td&gt;</span>HTML Tags<span class="c-tag">&lt;/td&gt;&lt;td&gt;</span>1<span class="c-tag">&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="c-tag">&lt;/tbody&gt;</span>
+<span class="c-tag">&lt;/table&gt;</span>
+
+<span class="c-sel">CSS</span>
+${cssLines.replace(/\n/g, '\n')}`;
+  }
+
+  [tbCaption, tbStriped, tbCompact, tbSeparate].forEach(el => el.addEventListener('change', renderTable));
+  renderTable();
+
   const rMargin = document.getElementById('rMargin');
   const rBorder = document.getElementById('rBorder');
   const rPadding = document.getElementById('rPadding');
@@ -1451,6 +1948,233 @@ color: transparent;</pre>
   }
   [rMargin, rBorder, rPadding, rRadius].forEach(el => el.addEventListener('input', updateBoxModel));
   updateBoxModel();
+
+  const studioStage = document.getElementById('studioStage');
+  const studioCode = document.getElementById('studioCode');
+  const layoutChips = document.getElementById('layoutChips');
+  const justifyChips = document.getElementById('justifyChips');
+  const alignChips = document.getElementById('alignChips');
+  const rGap = document.getElementById('rGap');
+  const vGap = document.getElementById('vGap');
+  const rCols = document.getElementById('rCols');
+  const vCols = document.getElementById('vCols');
+  const justifyGroup = document.getElementById('justifyGroup');
+
+  const studioState = {
+    layout: 'flex',
+    justify: 'flex-start',
+    align: 'stretch',
+    gap: 12,
+    cols: 3
+  };
+
+  function updateStudio() {
+    studioState.gap = +rGap.value;
+    studioState.cols = +rCols.value;
+
+    vGap.textContent = studioState.gap + 'px';
+    vCols.textContent = studioState.cols;
+
+    studioStage.style.display = studioState.layout;
+    studioStage.style.gap = studioState.gap + 'px';
+    studioStage.style.alignItems = studioState.align;
+
+    if (studioState.layout === 'flex') {
+      studioStage.style.justifyContent = studioState.justify;
+      studioStage.style.flexWrap = 'wrap';
+      studioStage.style.gridTemplateColumns = '';
+      justifyGroup.style.display = 'grid';
+
+      studioCode.innerHTML = `<span class="c-sel">.stage</span> {\n  <span class="c-prop">display</span>: <span class="c-val">flex</span>;\n  <span class="c-prop">flex-wrap</span>: <span class="c-val">wrap</span>;\n  <span class="c-prop">justify-content</span>: <span class="c-val">${studioState.justify}</span>;\n  <span class="c-prop">align-items</span>: <span class="c-val">${studioState.align}</span>;\n  <span class="c-prop">gap</span>: <span class="c-num">${studioState.gap}px</span>;\n}`;
+    } else {
+      studioStage.style.justifyContent = 'stretch';
+      studioStage.style.gridTemplateColumns = `repeat(${studioState.cols}, minmax(0, 1fr))`;
+      justifyGroup.style.display = 'none';
+
+      studioCode.innerHTML = `<span class="c-sel">.stage</span> {\n  <span class="c-prop">display</span>: <span class="c-val">grid</span>;\n  <span class="c-prop">grid-template-columns</span>: <span class="c-val">repeat(${studioState.cols}, minmax(0, 1fr))</span>;\n  <span class="c-prop">align-items</span>: <span class="c-val">${studioState.align}</span>;\n  <span class="c-prop">gap</span>: <span class="c-num">${studioState.gap}px</span>;\n}`;
+    }
+  }
+
+  layoutChips.addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    layoutChips.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    studioState.layout = btn.dataset.layout;
+    updateStudio();
+  });
+
+  justifyChips.addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    justifyChips.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    studioState.justify = btn.dataset.justify;
+    updateStudio();
+  });
+
+  alignChips.addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    alignChips.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    studioState.align = btn.dataset.align;
+    updateStudio();
+  });
+
+  rGap.addEventListener('input', updateStudio);
+  rCols.addEventListener('input', updateStudio);
+  updateStudio();
+
+  let count = 0;
+  const countDisplay = document.getElementById('countDisplay');
+  const js1Out = document.getElementById('js1Out');
+  const js1StyleOut = document.getElementById('js1StyleOut');
+  const greetInput = document.getElementById('greetInput');
+  const greetOut = document.getElementById('greetOut');
+  const styleDemo = document.getElementById('greetOut');
+
+  function renderCount() {
+    countDisplay.textContent = count;
+    js1Out.innerHTML = `<span class="c-key">let</span> count = <span class="c-num">${count}</span>;\ndisplay.textContent = count;`;
+  }
+
+  document.getElementById('btnPlus').addEventListener('click', () => {
+    count++;
+    renderCount();
+  });
+
+  document.getElementById('btnMinus').addEventListener('click', () => {
+    count--;
+    renderCount();
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    count = 0;
+    renderCount();
+  });
+
+  document.getElementById('greetBtn').addEventListener('click', () => {
+    const name = greetInput.value.trim() || 'friend';
+    greetOut.textContent = `Hello, ${name}!`;
+    js1StyleOut.innerHTML = `<span class="c-key">const</span> name = input.value;\nout.textContent = <span class="c-str">\`Hello, \${name}!\`</span>;`;
+  });
+
+  document.getElementById('styleBtn').addEventListener('click', () => {
+    const active = styleDemo.classList.toggle('active-style');
+    if (active) {
+      styleDemo.style.background = '#00ff08';
+      styleDemo.style.color = '#080a08';
+      styleDemo.textContent = 'Green state enabled';
+    } else {
+      styleDemo.style.background = '';
+      styleDemo.style.color = '';
+      styleDemo.textContent = 'Default state';
+    }
+    js1StyleOut.innerHTML = `<span class="c-key">const</span> isOn = box.classList.toggle(<span class="c-str">'active-style'</span>);`;
+  });
+
+  renderCount();
+
+  let tasks = ['Learn HTML tags', 'Style a card', 'Add JS click event'];
+  let taskDone = [false, false, false];
+  const taskInput = document.getElementById('taskInput');
+  const taskList = document.getElementById('taskList');
+  const taskOut = document.getElementById('taskOut');
+
+  function renderTasks() {
+    taskList.innerHTML = '';
+    tasks.forEach((task, index) => {
+      const li = document.createElement('li');
+      li.className = 'task-item' + (taskDone[index] ? ' done' : '');
+      li.dataset.index = index;
+
+      const span = document.createElement('span');
+      span.textContent = task;
+
+      const del = document.createElement('button');
+      del.className = 'task-del';
+      del.type = 'button';
+      del.textContent = '×';
+      del.dataset.del = index;
+
+      li.appendChild(span);
+      li.appendChild(del);
+      taskList.appendChild(li);
+    });
+
+    taskOut.innerHTML = `<span class="c-key">let</span> tasks = [${tasks.map(t => `'${t.replace(/'/g, "\\'")}'`).join(', ')}];\ntasks.length === ${tasks.length}`;
+  }
+
+  document.getElementById('addTaskBtn').addEventListener('click', () => {
+    const val = taskInput.value.trim();
+    if (!val) return;
+    tasks.push(val);
+    taskDone.push(false);
+    taskInput.value = '';
+    renderTasks();
+  });
+
+  taskInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      document.getElementById('addTaskBtn').click();
+    }
+  });
+
+  taskList.addEventListener('click', (e) => {
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      const idx = +del.dataset.del;
+      tasks.splice(idx, 1);
+      taskDone.splice(idx, 1);
+      renderTasks();
+      return;
+    }
+    const item = e.target.closest('.task-item');
+    if (!item) return;
+    const idx = +item.dataset.index;
+    taskDone[idx] = !taskDone[idx];
+    renderTasks();
+  });
+
+  renderTasks();
+
+  let baseNums = [4, 8, 15, 16, 23, 42];
+  let nums = [...baseNums];
+  const arrOut = document.getElementById('arrOut');
+  const objOut = document.getElementById('objOut');
+
+  function renderArr() {
+    arrOut.innerHTML = `<span class="c-key">let</span> nums = [${nums.join(', ')}];\n<span class="c-fn">console.log</span>(nums);`;
+  }
+
+  document.getElementById('arrPush').addEventListener('click', () => {
+    nums.push(99);
+    renderArr();
+  });
+
+  document.getElementById('arrMap').addEventListener('click', () => {
+    nums = nums.map(n => n * 2);
+    renderArr();
+  });
+
+  document.getElementById('arrFilter').addEventListener('click', () => {
+    nums = nums.filter(n => n > 10);
+    renderArr();
+  });
+
+  document.getElementById('arrReset').addEventListener('click', () => {
+    nums = [...baseNums];
+    renderArr();
+  });
+
+  renderArr();
+
+  const user = { name: 'Clinton', level: 2, skills: ['HTML', 'CSS', 'JS'] };
+
+  document.getElementById('objBtn').addEventListener('click', () => {
+    objOut.innerHTML = `<span class="c-key">const</span> user = {\n  name: <span class="c-str">'${user.name}'</span>,\n  level: <span class="c-num">${user.level}</span>,\n  skills: [<span class="c-str">'${user.skills.join("', '")}'</span>]\n};\n\nObject.keys(user).forEach(k => console.log(k, user[k]));`;
+  });
 
   document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -1579,6 +2303,54 @@ button {
   background: #00ff08;
   border: 2px solid #080a08;
 }`
+    },
+    table: {
+      html: `<table>
+  <caption>Lesson Plan</caption>
+  <thead>
+    <tr><th>Module</th><th>Level</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>HTML</td><td>1</td></tr>
+    <tr><td>CSS</td><td>2</td></tr>
+    <tr><td>JS</td><td>2</td></tr>
+  </tbody>
+</table>`,
+      css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f2f2ed;
+  font-family: system-ui, sans-serif;
+  padding: 20px;
+}
+table {
+  border-collapse: collapse;
+  background: #fff;
+  border: 2px solid #080a08;
+  box-shadow: 4px 4px 0 #080a08;
+  min-width: 240px;
+}
+caption {
+  font-weight: 700;
+  padding: 8px;
+  text-align: left;
+  border-bottom: 2px solid #080a08;
+  background: #f2f2ed;
+}
+th, td {
+  border: 1px solid #080a08;
+  padding: 8px 12px;
+  text-align: left;
+}
+thead th {
+  background: #080a08;
+  color: #00ff08;
+}
+tbody tr:nth-child(even) {
+  background: #f2f2ed;
+}`
     }
   };
 
@@ -1615,10 +2387,28 @@ button {
       why: 'box-sizing: border-box changes how width and height are calculated so padding stays inside the box.'
     },
     {
+      q: 'Which tag creates a row inside an HTML table?',
+      options: ['<tr>', '<td>', '<row>'],
+      answer: 0,
+      why: '<tr> defines a table row. <td> and <th> are cells inside that row.'
+    },
+    {
       q: 'What is the fastest 2-line way to center an element in both directions?',
       options: ['display: grid; place-items: center;', 'float: center; margin: auto;', 'position: middle;'],
       answer: 0,
       why: 'display: grid + place-items: center centers children horizontally and vertically in modern CSS.'
+    },
+    {
+      q: 'Which JavaScript keyword declares a variable that can be reassigned?',
+      options: ['let', 'const', 'fixed'],
+      answer: 0,
+      why: 'let allows reassignment. const cannot be reassigned after initialization.'
+    },
+    {
+      q: 'What does document.querySelector(".card") return?',
+      options: ['The first element matching .card', 'All .card elements as an array', 'Creates a new .card element'],
+      answer: 0,
+      why: 'querySelector returns the first matching element, or null if none is found.'
     },
     {
       q: 'Why use gap instead of child margins inside Flexbox or Grid?',
